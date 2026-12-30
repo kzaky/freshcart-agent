@@ -11,7 +11,7 @@ Built for the BrainStation session **Build an AI Analyst You Can Trust with Clau
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["182 feedback rows<br/>freshcart_feedback.csv"] --> B["Agent loop<br/>read_feedback, web_search"]
     B --> C["brief.json<br/>each claim carries its source<br/>and the sentence it came from"]
     C --> D{"Gate<br/>plain Python, no model"}
