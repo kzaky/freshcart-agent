@@ -1,8 +1,26 @@
 # FreshCart Analyst
 
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-0284c7)](LICENSE) ![language: Python](https://img.shields.io/badge/language-Python-3572A5) ![runs offline](https://img.shields.io/badge/runs-offline-4b5563) [![guide: khaledzaky.com/trust](https://img.shields.io/badge/guide-khaledzaky.com%2Ftrust-0284c7)](https://khaledzaky.com/trust)
+
 A demo agent that turns 90 days of raw customer feedback into a one-page product brief, then runs a verification gate that catches the one claim the agent made up.
 
 Built for the BrainStation session **Build an AI Analyst You Can Trust with Claude Code** (Toronto, Oct 5 and Nov 2, 2026).
+
+> **Status:** a finished workshop demo. By default it replays one recorded run with no network and no API key.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["182 feedback rows<br/>freshcart_feedback.csv"] --> B["Agent loop<br/>read_feedback, web_search"]
+    B --> C["brief.json<br/>each claim carries its source<br/>and the sentence it came from"]
+    C --> D{"Gate<br/>plain Python, no model"}
+    D -->|"62% churn claim:<br/>sentence not in the source"| E["FAIL<br/>red panel"]
+    E --> F["make fix<br/>removes the claim"]
+    F --> D
+    D -->|every claim checks out| G["PASS<br/>evidence pack"]
+    G --> H["5-slide deck"]
+```
 
 ## Run the whole show
 
